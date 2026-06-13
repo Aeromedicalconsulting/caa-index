@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0A234A">
+<title>CAA Medical Standards Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A234A;
+    --navy-2: #133563;
+    --ink: #1c2733;
+    --muted: #5b6b7a;
+    --line: #dde4ea;
+    --paper: #f6f8fa;
+    --card: #ffffff;
+    --blue: #1c5fad;
+    --blue-soft: #e8f0f9;
+    --amber: #b45309;
+    --amber-soft: #fdf0e0;
+    --green: #1d7a4f;
+    --green-soft: #e4f3eb;
+    --violet: #6242a8;
+    --violet-soft: #efeaf9;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+  body {
+    font-family: 'Archivo', system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  a { color: var(--blue); }
+
+  /* ---- hero ---- */
+  .hero {
+    background: var(--navy);
+    color: #fff;
+    padding: 30px 0 24px;
+  }
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8fb3d9;
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-size: 28px;
+    font-weight: 750;
+    font-stretch: 87%;
+    letter-spacing: -0.01em;
+  }
+  .tagline { color: #b9cce1; margin-top: 4px; font-size: 14.5px; }
+  .refreshed {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: #8fb3d9;
+    margin-top: 10px;
+  }
+
+  /* ---- sticky nav + search ---- */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--navy-2);
+    box-shadow: 0 1px 4px rgba(10,35,74,0.3);
+  }
+  .navbar .wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 9px;
+    padding-bottom: 9px;
+    flex-wrap: wrap;
+  }
+  .navlinks { display: flex; gap: 4px; flex-wrap: wrap; }
+  .navlinks a {
+    color: #cdddee;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 6px;
+  }
+  .navlinks a:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .searchbox {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 7px;
+    padding: 0 10px;
+    height: 36px;
+    gap: 8px;
+    flex: 1;
+    min-width: 220px;
+  }
+  .searchbox svg { flex-shrink: 0; opacity: 0.5; }
+  #q {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-family: 'Archivo', sans-serif;
+    font-size: 14.5px;
+    color: var(--ink);
+    background: transparent;
+    height: 100%;
+    min-width: 0;
+  }
+  #q::placeholder { color: #93a3b1; }
+  #clear {
+    border: none;
+    background: var(--line);
+    color: var(--muted);
+    border-radius: 5px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    padding: 3px 7px;
+    cursor: pointer;
+    display: none;
+  }
+  #clear.show { display: block; }
+
+  /* ---- sections ---- */
+  main { padding: 8px 0 50px; }
+  section { padding-top: 26px; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    border-bottom: 2px solid var(--navy);
+    padding-bottom: 8px;
+    margin-bottom: 6px;
+  }
+  .sec-head h2 {
+    font-size: 19px;
+    font-weight: 750;
+    font-stretch: 90%;
+    color: var(--navy);
+  }
+  .sec-head .n {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .sec-desc { color: var(--muted); font-size: 13.5px; margin-bottom: 14px; }
+
+  /* ---- toggle ---- */
+  .toggle {
+    display: inline-flex;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    background: var(--card);
+  }
+  .toggle button {
+    border: none;
+    background: transparent;
+    font-family: 'Archivo', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 7px 14px;
+    cursor: pointer;
+  }
+  .toggle button.active { background: var(--navy); color: #fff; }
+
+  /* ---- collapsible specialty groups ---- */
+  details.grp {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin-bottom: 6px;
+    overflow: hidden;
+  }
+  details.grp summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 11px 14px;
+    font-weight: 700;
+    font-size: 14px;
+    font-stretch: 92%;
+    color: var(--navy);
+    user-select: none;
+  }
+  details.grp summary::-webkit-details-marker { display: none; }
+  details.grp summary::before {
+    content: "+";
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--muted);
+    width: 14px;
+  }
+  details.grp[open] summary::before { content: "\2212"; }
+  details.grp summary .n {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  details.grp .grp-body { padding: 2px 10px 10px; }
+
+  /* ---- rows ---- */
+  a.row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 13px;
+    margin-bottom: 5px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.12s;
+  }
+  .grp-body a.row { background: var(--paper); }
+  a.row:hover { border-color: var(--blue); }
+  a.row:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .row-body { flex: 1; min-width: 0; }
+  .row-title { font-weight: 600; font-size: 14px; }
+  .row-sub { color: var(--muted); font-size: 12.5px; margin-top: 1px; display: block; }
+  .row-sub .mono { font-size: 11px; }
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    padding: 3px 7px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+  .tag.recent { background: var(--amber-soft); color: var(--amber); }
+  .tag.docs { background: var(--blue-soft); color: var(--blue); }
+  .tag.cond { background: var(--green-soft); color: var(--green); }
+  .tag.med { background: var(--violet-soft); color: var(--violet); }
+  .new-pill {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    font-weight: 600;
+    background: var(--amber);
+    color: #fff;
+    border-radius: 3px;
+    padding: 1px 5px;
+    margin-left: 7px;
+    vertical-align: 2px;
+    letter-spacing: 0.05em;
+  }
+  .ext {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 2px 6px;
+    margin-top: 3px;
+    white-space: nowrap;
+  }
+  .ref {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--violet);
+    min-width: 96px;
+    margin-top: 2px;
+  }
+
+  /* ---- search results ---- */
+  #searchSection { display: none; }
+  #searchSection.show { display: block; }
+  body.searching section.browse { display: none; }
+  .empty { text-align: center; color: var(--muted); padding: 40px 0; }
+  .empty strong { color: var(--ink); }
+
+  footer {
+    border-top: 1px solid var(--line);
+    margin-top: 40px;
+    padding: 22px 0 36px;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  @media (max-width: 560px) {
+    h1 { font-size: 22px; }
+    .tag { display: none; }
+    .ref { min-width: 78px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Unofficial reference index</div>
+    <h1>CAA Medical Standards Index</h1>
+    <div class="tagline">A single navigable index of UK Civil Aviation Authority aeromedical guidance</div>
+    <div class="refreshed">Indexed: 12 Jun 2026</div>
+  </div>
+</div>
+
+<div class="navbar">
+  <div class="wrap">
+    <nav class="navlinks">
+      <a href="#changes">Recent changes</a>
+      <a href="#conditions">Medical conditions</a>
+      <a href="#downloads">Documents</a>
+      <a href="#regulations">Part-MED</a>
+    </nav>
+    <div class="searchbox">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0A234A" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.4" y2="16.4"/></svg>
+      <input id="q" type="text" placeholder="Search everything..." autocomplete="off">
+      <button id="clear" aria-label="Clear search">ESC</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="searchSection">
+    <div class="sec-head"><h2>Search results</h2><span class="n" id="searchCount"></span></div>
+    <div id="searchResults"></div>
+  </section>
+
+  <section class="browse" id="changes">
+    <div class="sec-head"><h2>Recent changes</h2><span class="n" id="nChanges"></span></div>
+    <div class="sec-desc">Guidance bulletins, newest first. Sourced from the CAA <a href="https://www.caa.co.uk/aeromedical-examiners/medical-standards/medical-guidance-material-updates/" target="_blank" rel="noopener">medical guidance material updates</a> page.</div>
+    <div id="secChanges"></div>
+  </section>
+
+  <section class="browse" id="conditions">
+    <div class="sec-head"><h2>Medical conditions</h2><span class="n" id="nConditions"></span></div>
+    <div class="sec-desc">Certification standards by medical condition, sourced from <a href="https://www.caa.co.uk/aeromedical-examiners/medical-standards/pilots/medical-conditions/" target="_blank" rel="noopener">caa.co.uk</a>.</div>
+    <div id="secConditions"></div>
+  </section>
+
+  <section class="browse" id="downloads">
+    <div class="sec-head"><h2>Documents for download</h2><span class="n" id="nDocs"></span></div>
+    <div class="sec-desc">Forms, flow charts, report specifications and guidance PDFs from the CAA medical standards pages.</div>
+    <div class="toggle" role="tablist">
+      <button id="bySpec" class="active">By specialty</button>
+      <button id="byClass">By licence class</button>
+    </div>
+    <div id="secDocs"></div>
+  </section>
+
+  <section class="browse" id="regulations">
+    <div class="sec-head"><h2>Part-MED (Annex IV to Reg 1178/2011)</h2><span class="n" id="nMed"></span></div>
+    <div class="sec-desc">Curated index of the aeromedical regulation. The <a href="https://regulatorylibrary.caa.co.uk/1178-2011/Content/Regs/10135_Annex_IV_Part_MED.htm" target="_blank" rel="noopener">CAA Regulatory Library</a> does not support deep links to individual paragraphs, so each entry opens the Annex IV page - navigate by paragraph number from there.</div>
+    <div id="secMed"></div>
+  </section>
+
+  <footer>
+    Unofficial aggregator. Always confirm guidance against the <a href="https://www.caa.co.uk/aeromedical-examiners/" target="_blank" rel="noopener">CAA aeromedical examiners pages</a> before making clinical decisions. No content is hosted here - all links point to caa.co.uk or the CAA Regulatory Library.<br>
+    Static snapshot indexed 12 Jun 2026. Bulletins after issue 51 will not appear; check the <a href="https://www.caa.co.uk/aeromedical-examiners/medical-standards/medical-guidance-material-updates/" target="_blank" rel="noopener">live updates page</a>.
+  </footer>
+
+</main>
+
+<script>
+const C = "https://www.caa.co.uk";
+const REG = "https://regulatorylibrary.caa.co.uk/1178-2011/Content/Regs/10135_Annex_IV_Part_MED.htm";
+
+const GROUPS = {
+  recent: { label: "Change", cls: "recent" },
+  docs:   { label: "Document", cls: "docs" },
+  cond:   { label: "Condition", cls: "cond" },
+  med:    { label: "Part-MED", cls: "med" }
+};
+
+const SPEC_ORDER = [
+  "Cardiology", "Dermatology", "Gastrointestinal", "Genitourinary", "Haematology",
+  "Infectious disease", "Mental health", "Metabolic and endocrinology", "Musculoskeletal",
+  "Neurology", "Obstetrics and gynaecology", "Oncology", "Otorhinolaryngology",
+  "Respiratory", "Visual",
+  "Medical Flight Test",
+  "AME and certification", "Air traffic controller (ATCO)", "Cabin crew", "General and miscellaneous"
+];
+const CLASS_ORDER = ["Pilots - Class 1 and 2", "ATCO - Class 3", "Cabin crew", "All classes / AME administration"];
+const P12 = "Pilots - Class 1 and 2", C3 = "ATCO - Class 3", CC = "Cabin crew", ALL = "All classes / AME administration";
+
+// g: group; spec: specialty; cls: licence class (docs); d: ISO date; issue: bulletin no; ext: file type; ref: Part-MED paragraph
+const DATA = [
+  // ============ RECENT CHANGES ============
+  { g:"recent", t:"Diabetes certification guidance v7.0", spec:"Metabolic and endocrinology", d:"2026-02-16", issue:"51", ext:"PDF", u:C+"/media/zddlrrl5/20260211-diabetes-certification-guidance-v70.pdf", k:"diabetes insulin glucose certification metabolic endocrinology" },
+  { g:"recent", t:"Guidance for hydroxychloroquine", spec:"Musculoskeletal", d:"2026-02-16", issue:"51", ext:"PDF", u:C+"/media/vywhff51/20240221-v1-0-guidance-on-hydroxychloroquine.pdf", k:"hydroxychloroquine plaquenil rheumatology lupus arthritis musculoskeletal medication" },
+  { g:"recent", t:"Guidance material for medication used by pilots v2.0", spec:"General and miscellaneous", d:"2026-02-16", issue:"49", ext:"PDF", u:C+"/media/1j5d4i2i/20260126-v20-guidance-material-for-medication-used-by-pilots.pdf", k:"medication drugs pilots acceptable prescribing pharmacology" },
+  { g:"recent", t:"Asthma flow chart", spec:"Respiratory", d:"2026-02-09", issue:"50", ext:"PDF", u:C+"/media/xizfctum/20260205-asthma-flow-chart.pdf", k:"asthma respiratory inhaler bronchospasm flow chart" },
+  { g:"recent", t:"Specification for respiratory reports v2.0", spec:"Respiratory", d:"2026-02-09", issue:"50", ext:"PDF", u:C+"/media/tublvxuf/20260205-v20-respiratory-medical-reports.pdf", k:"respiratory report specification spirometry lung" },
+  { g:"recent", t:"Centrally acting medication", spec:"Mental health", d:"2026-01-30", issue:"49", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/mental-health/mental-health-guidance-material-gm/", k:"centrally acting medication psychotropic antidepressant ssri mental health" },
+  { g:"recent", t:"Diabetes protocol - ARA MED 330 v5.0", spec:"Metabolic and endocrinology", d:"2026-01-30", issue:"49", ext:"PDF", u:C+"/media/0mbg1zz5/20260102-ara-med-330-protocol-uk-v-50.pdf", k:"diabetes ara med 330 protocol insulin metabolic" },
+  { g:"recent", t:"Diabetes briefing sheet v4.0", spec:"Metabolic and endocrinology", d:"2026-01-30", issue:"49", ext:"PDF", u:C+"/media/uvfcgq5u/20260102-v40-diabetes-briefing-sheet.pdf", k:"diabetes briefing sheet metabolic" },
+  { g:"recent", t:"Specification for diabetes reports v6.0", spec:"Metabolic and endocrinology", d:"2026-01-30", issue:"49", ext:"PDF", u:C+"/media/llfo35d0/20260102-v60-specification-for-diabetes-reports.pdf", k:"diabetes report specification hba1c metabolic" },
+  { g:"recent", t:"Hernia guidance", spec:"Gastrointestinal", d:"2026-01-26", issue:"48", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/gastrointestinal/digestive-guidance-material-gm/", k:"hernia inguinal surgical gastrointestinal digestive" },
+  { g:"recent", t:"Medication for the treatment of bladder instability", spec:"Genitourinary", d:"2026-01-26", issue:"48", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/genitourinary/medication-for-the-treatment-of-bladder-instability/", k:"bladder instability overactive anticholinergic mirabegron genitourinary urology" },
+  { g:"recent", t:"Testosterone replacement therapy", spec:"Metabolic and endocrinology", d:"2026-01-26", issue:"48", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/metabolic-and-endocrinology/metabolic-and-endocrinology-guidance-material-gm/", k:"testosterone trt replacement hormone endocrinology hypogonadism" },
+  { g:"recent", t:"GLP-1 and GIP/GLP-1 receptor agonists", spec:"Metabolic and endocrinology", d:"2025-09-17", issue:"47", u:C+"/aeromedical-examiners/medical-standards/pilots/conditions/metabolic-and-endocrinology/metabolic-and-endocrinology-guidance-material-gm/", k:"glp-1 glp1 semaglutide ozempic wegovy mounjaro tirzepatide weight loss obesity" },
+  { g:"recent", t:"Thyroid dysfunction follow-up requirements", spec:"Metabolic and endocrinology", d:"2025-09-17", issue:"47", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/metabolic-and-endocrinology/metabolic-and-endocrinology-guidance-material-gm/", k:"thyroid hypothyroid hyperthyroid levothyroxine tsh endocrinology" },
+  { g:"recent", t:"Medical certificate validity table v1.11", spec:"AME and certification", d:"2025-04-09", issue:"46", ext:"PDF", u:C+"/media/jgbgqgsn/20250326-v111-medical-certificate-validity-table.pdf", k:"validity table certificate class 1 2 3 lapl expiry revalidation" },
+  { g:"recent", t:"Bladder cancer flow chart", spec:"Oncology", d:"2025-02-26", issue:"45", ext:"PDF", u:C+"/media/dpfdeswg/20250218-bladder-cancer-flow-chart.pdf", k:"bladder cancer oncology urology tumour flow chart" },
+  { g:"recent", t:"Crohn's disease flow chart v1.0", spec:"Gastrointestinal", d:"2025-02-11", issue:"44", ext:"PDF", u:C+"/media/j3ejrals/20250205-v1-0-crohns-disease-flow-chart.pdf", k:"crohns crohn inflammatory bowel ibd gastrointestinal flow chart" },
+  { g:"recent", t:"Multiple sclerosis flow chart v2.0", spec:"Neurology", d:"2025-02-11", issue:"44", ext:"PDF", u:C+"/media/vexkgvpx/20250204-v2-0-multiple-sclerosis-flow-chart.pdf", k:"multiple sclerosis ms neurology demyelinating flow chart" },
+  { g:"recent", t:"Phosphodiesterase type-5 inhibitors", spec:"Genitourinary", d:"2025-02-08", issue:"43", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/genitourinary/genitourinary-guidance-material-gm/", k:"pde5 sildenafil viagra tadalafil erectile genitourinary" },
+  { g:"recent", t:"Thromboembolic disorders and use of anticoagulation", spec:"Haematology", d:"2025-02-05", issue:"42", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/haematology/thromboembolic-disorders-and-use-of-anticoagulation/", k:"thromboembolic dvt pe anticoagulation doac warfarin apixaban haematology" },
+  { g:"recent", t:"Applicants and certificate holders with a positive HIV test", spec:"Infectious disease", d:"2024-12-20", issue:"41", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/infectious-disease/infectious-diseases-guidance-material-gm/", k:"hiv positive antiretroviral infectious disease" },
+  { g:"recent", t:"Hypertension flow chart v3.1", spec:"Cardiology", d:"2024-11-15", issue:"40", ext:"PDF", u:C+"/media/4leldjqa/20241018-v3-1-hypertension-flow-chart.pdf", k:"hypertension blood pressure cardiology flow chart" },
+  { g:"recent", t:"Initial Class 1 drugs and alcohol screening flow chart v1.2", spec:"Mental health", d:"2024-11-15", issue:"40", ext:"PDF", u:C+"/media/bsupwoug/20241024-v1-2-guidance-for-aemc-undertaking-initial-class-1-drugs-and-alcohol-screening-flow-chart.pdf", k:"drugs alcohol screening initial class 1 aemc dat flow chart" },
+  { g:"recent", t:"Migraine flow chart v2", spec:"Neurology", d:"2024-11-15", issue:"40", ext:"PDF", u:C+"/media/enad5pjn/migraine-flow-chart-v2.pdf", k:"migraine headache aura neurology flow chart" },
+  { g:"recent", t:"Spectacle prescription / vision limitation calculator v2", spec:"Visual", d:"2024-10-04", issue:"39", ext:"XLSX", u:C+"/media/khyn2sfj/spectacle-and-vision-limitation-calculator-v2.xlsx", k:"spectacle prescription vision limitation calculator vdl vml visual" },
+  { g:"recent", t:"Allergy flow chart v1.1", spec:"Respiratory", d:"2024-09-19", issue:"28", ext:"PDF", u:C+"/media/rb2aq5qm/20240919-v1-1-allergy-flow-chart.pdf", k:"allergy anaphylaxis antihistamine respiratory flow chart" },
+  { g:"recent", t:"ATCO (Class 3) functional assessment forms", spec:"Air traffic controller (ATCO)", d:"2024-08-19", issue:"36", u:C+"/media/zeoprbyv/20240813-v4-0-atco-functional-test-report.pdf", k:"atco class 3 functional assessment simulator hearing" },
+  { g:"recent", t:"Neurodevelopmental conditions", spec:"Mental health", d:"2024-07-18", issue:"35", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/mental-health/neurodevelopmental-conditions/", k:"neurodevelopmental adhd autism asd asc neurodivergent mental health" },
+  { g:"recent", t:"Isotretinoin policy", spec:"Dermatology", d:"2024-06-28", issue:"33", u:C+"/aeromedical-examiners/medical-standards/pilots/conditions/dermatology/isotretinoin-policy/", k:"isotretinoin roaccutane acne dermatology" },
+  { g:"recent", t:"Cataract surgery / MED 162 AME guide / haematology GM update", spec:"Multiple sections", d:"2024-05-08", issue:"32", u:C+"/aeromedical-examiners/medical-standards/medical-guidance-material-updates/", k:"cataract surgery med 162 haematology infectious respiratory illness ame facilities" },
+
+  // ============ DOCUMENTS ============
+  // Cardiology
+  { g:"docs", spec:"Cardiology", cls:P12, t:"Brugada flow chart v2.0", ext:"PDF", u:C+"/media/tkknujol/190101-v2-0-brugada-flow-chart.pdf", k:"brugada ecg cardiology arrhythmia flow chart" },
+  { g:"docs", spec:"Cardiology", cls:P12, t:"Coronary artery disease - post event (Class 1, 2) v4.0", ext:"PDF", u:C+"/media/edfhvdog/20220411-v4-0-coronaryarterydiseasediagnosis.pdf", k:"coronary artery disease cad mi stent angioplasty cardiology" },
+  { g:"docs", spec:"Cardiology", cls:P12, t:"Aortic valve stenosis flow chart v2.0", ext:"PDF", u:C+"/media/eo5h2kfc/aortic-valve-stenosis-fc-v2-0.pdf", k:"aortic stenosis valve cardiology flow chart" },
+  { g:"docs", spec:"Cardiology", cls:P12, t:"Exercise ECG test protocol v4.1", ext:"PDF", u:C+"/media/bijjsuhr/20221220-v4-1-exercise-ecg-protocol.pdf", k:"exercise ecg stress test bruce protocol cardiology" },
+  { g:"docs", spec:"Cardiology", cls:P12, t:"Investigation of ECG abnormalities table v3.0", ext:"PDF", u:C+"/media/4d5k3tkj/20221220-v3-0-investigation-of-ecg-abnormalities-table.pdf", k:"ecg abnormalities table investigation rbbb lbbb cardiology" },
+  { g:"docs", spec:"Cardiology", cls:P12, t:"Specification for hypertension reports v2.0", ext:"PDF", u:C+"/media/2zulatux/20230808-specification-for-hypertension-reports-v2-0.pdf", k:"hypertension report specification blood pressure cardiology" },
+  { g:"docs", spec:"Cardiology", cls:P12, t:"Specification for cardiology reports v2.0", ext:"PDF", u:C+"/media/fljdv3ul/20230824-specification-for-cardiology-reports-v2-0.pdf", k:"cardiology report specification echo angiogram" },
+  { g:"docs", spec:"Cardiology", cls:ALL, t:"MED108: UK CAA resting ECG report", ext:"FORM", u:C+"/our-work/publications/documents/content/med108/", k:"med108 med 108 resting ecg report form cardiology" },
+  { g:"docs", spec:"Cardiology", cls:P12, t:"Hypertension flow chart v3.1", ext:"PDF", u:C+"/media/4leldjqa/20241018-v3-1-hypertension-flow-chart.pdf", k:"hypertension blood pressure flow chart cardiology" },
+  { g:"docs", spec:"Cardiology", cls:P12, t:"Neurocardiogenic syncope flow chart v4.1", ext:"PDF", u:C+"/media/ailcieo0/20240102-v4-1-syncope-flowchart.pdf", k:"syncope neurocardiogenic vasovagal faint flow chart cardiology neurology" },
+  // Gastrointestinal
+  { g:"docs", spec:"Gastrointestinal", cls:P12, t:"Gastroenteritis guidance v2.0", ext:"PDF", u:C+"/media/2zwdr5ww/20230823-gastroenteritis-guidance-v2-0.pdf", k:"gastroenteritis food poisoning health promotion gastrointestinal" },
+  { g:"docs", spec:"Gastrointestinal", cls:P12, t:"Crohn's disease flow chart v1.0", ext:"PDF", u:C+"/media/j3ejrals/20250205-v1-0-crohns-disease-flow-chart.pdf", k:"crohns inflammatory bowel ibd flow chart gastrointestinal" },
+  // Infectious disease
+  { g:"docs", spec:"Infectious disease", cls:P12, t:"HIV report template v1.0", ext:"PDF", u:C+"/media/0d1aagrq/20220826-v1-0-hiv-report-template.pdf", k:"hiv report template specification infectious" },
+  // Mental health
+  { g:"docs", spec:"Mental health", cls:P12, t:"Guidance for psychiatric reports v4.0", ext:"PDF", u:C+"/media/ne1b3zq3/20221010-v4-0-guidance-for-psychiatric-reports.pdf", k:"psychiatric report specification psychiatry mental health" },
+  { g:"docs", spec:"Mental health", cls:P12, t:"Depression and related disorders flow chart v5.0", ext:"PDF", u:C+"/media/00lbz5lx/20230202-v5-0-depression-flow-chart.pdf", k:"depression antidepressant ssri mental health flow chart" },
+  { g:"docs", spec:"Mental health", cls:ALL, t:"Mental health checklist (SRG1212)", ext:"FORM", u:C+"/publication/pid/11920", k:"mental health checklist srg1212 srg 1212 form" },
+  { g:"docs", spec:"Mental health", cls:P12, t:"Initial Class 1 drugs and alcohol screening flow chart v1.2", ext:"PDF", u:C+"/media/bsupwoug/20241024-v1-2-guidance-for-aemc-undertaking-initial-class-1-drugs-and-alcohol-screening-flow-chart.pdf", k:"drugs alcohol screening initial class 1 aemc flow chart mental health" },
+  // Metabolic and endocrinology
+  { g:"docs", spec:"Metabolic and endocrinology", cls:P12, t:"Obesity information sheet v2.1", ext:"PDF", u:C+"/media/3sckjpyk/20221101-obesity-information-sheet-v2-1.pdf", k:"obesity bmi weight information sheet metabolic" },
+  { g:"docs", spec:"Metabolic and endocrinology", cls:P12, t:"ARA MED 330 diabetes protocol v5.0", ext:"PDF", u:C+"/media/0mbg1zz5/20260102-ara-med-330-protocol-uk-v-50.pdf", k:"ara med 330 diabetes protocol insulin metabolic" },
+  { g:"docs", spec:"Metabolic and endocrinology", cls:P12, t:"Diabetes briefing sheet v4.0", ext:"PDF", u:C+"/media/uvfcgq5u/20260102-v40-diabetes-briefing-sheet.pdf", k:"diabetes briefing sheet metabolic" },
+  { g:"docs", spec:"Metabolic and endocrinology", cls:P12, t:"Specification for diabetes reports v6.0", ext:"PDF", u:C+"/media/llfo35d0/20260102-v60-specification-for-diabetes-reports.pdf", k:"diabetes report specification hba1c metabolic" },
+  { g:"docs", spec:"Metabolic and endocrinology", cls:P12, t:"Diabetes certification guidance v7.0", ext:"PDF", u:C+"/media/zddlrrl5/20260211-diabetes-certification-guidance-v70.pdf", k:"diabetes certification guidance insulin metabolic" },
+  // Musculoskeletal
+  { g:"docs", spec:"Musculoskeletal", cls:P12, t:"Limb prosthesis assessment form v2", ext:"PDF", u:C+"/media/5f4iomsz/limb-prosthesis-assessment-form-v-2.pdf", k:"limb prosthesis assessment form musculoskeletal amputation" },
+  { g:"docs", spec:"Musculoskeletal", cls:P12, t:"Specification for musculoskeletal reports v2.0", ext:"PDF", u:C+"/media/25aom0od/20230905-specification-for-musculoskeletal-reports-v2-0.pdf", k:"musculoskeletal report specification orthopaedic" },
+  { g:"docs", spec:"Musculoskeletal", cls:P12, t:"Guidance on hydroxychloroquine v1.0", ext:"PDF", u:C+"/media/vywhff51/20240221-v1-0-guidance-on-hydroxychloroquine.pdf", k:"hydroxychloroquine plaquenil guidance musculoskeletal" },
+  // Neurology
+  { g:"docs", spec:"Neurology", cls:P12, t:"Head injury certification guidance", ext:"PDF", u:C+"/media/3ibhn111/20230802-uk-caa-head-injury-certification-guidance.pdf", k:"head injury tbi concussion certification neurology" },
+  { g:"docs", spec:"Neurology", cls:P12, t:"Specification for head injury reports v2.0", ext:"PDF", u:C+"/media/rm1dv3v0/20230905-specification-for-head-injury-reports-2-0.pdf", k:"head injury report specification neurology" },
+  { g:"docs", spec:"Neurology", cls:P12, t:"Specification for migraine reports v1.0", ext:"PDF", u:C+"/media/ht0ccprx/20231016-v1-0-specification-for-migraine-reports.pdf", k:"migraine report specification neurology" },
+  { g:"docs", spec:"Neurology", cls:P12, t:"Migraine flow chart v2", ext:"PDF", u:C+"/media/enad5pjn/migraine-flow-chart-v2.pdf", k:"migraine flow chart neurology" },
+  { g:"docs", spec:"Neurology", cls:P12, t:"Multiple sclerosis flow chart v2.0", ext:"PDF", u:C+"/media/vexkgvpx/20250204-v2-0-multiple-sclerosis-flow-chart.pdf", k:"multiple sclerosis ms flow chart neurology" },
+  { g:"docs", spec:"Neurology", cls:P12, t:"Neurocardiogenic syncope flow chart v4.1", ext:"PDF", u:C+"/media/ailcieo0/20240102-v4-1-syncope-flowchart.pdf", k:"syncope neurocardiogenic vasovagal faint flow chart neurology" },
+  // Obstetrics and gynaecology
+  { g:"docs", spec:"Obstetrics and gynaecology", cls:P12, t:"Pregnancy information sheet v2.1", ext:"PDF", u:C+"/media/xkznjrv3/20221014-v2-1-pregnancy-information-sheet.pdf", k:"pregnancy information sheet obstetrics" },
+  // Oncology
+  { g:"docs", spec:"Oncology", cls:P12, t:"Bladder cancer flow chart", ext:"PDF", u:C+"/media/dpfdeswg/20250218-bladder-cancer-flow-chart.pdf", k:"bladder cancer flow chart oncology" },
+  // Otorhinolaryngology
+  { g:"docs", spec:"Otorhinolaryngology", cls:P12, t:"Specification for ENT reports v2.0", ext:"PDF", u:C+"/media/qbnapjrr/20230926-specification-for-ent-reports-2-0.pdf", k:"ent ear nose throat report specification otorhinolaryngology" },
+  // Respiratory
+  { g:"docs", spec:"Respiratory", cls:P12, t:"Allergy flow chart v1.1", ext:"PDF", u:C+"/media/rb2aq5qm/20240919-v1-1-allergy-flow-chart.pdf", k:"allergy flow chart respiratory" },
+  { g:"docs", spec:"Respiratory", cls:P12, t:"Asthma flow chart", ext:"PDF", u:C+"/media/xizfctum/20260205-asthma-flow-chart.pdf", k:"asthma flow chart respiratory" },
+  { g:"docs", spec:"Respiratory", cls:P12, t:"Specification for respiratory reports v2.0", ext:"PDF", u:C+"/media/tublvxuf/20260205-v20-respiratory-medical-reports.pdf", k:"respiratory report specification spirometry" },
+  // Visual
+  { g:"docs", spec:"Visual", cls:P12, t:"Vision limitation codes v2.0", ext:"PDF", u:C+"/media/b40jbhvv/20230616-vision-limitation-codes-2-0.pdf", k:"vision limitation codes vdl vml vnl visual" },
+  { g:"docs", spec:"Visual", cls:P12, t:"Visual acuity conversion chart v2.0", ext:"PDF", u:C+"/media/jblh5jzp/20230817-vision-conversion-chart-v2-0.pdf", k:"visual acuity conversion chart snellen logmar" },
+  { g:"docs", spec:"Visual", cls:P12, t:"Specification for ophthalmic reports v4.0", ext:"PDF", u:C+"/media/j04pzv4k/20230928-specification-for-ophthalmic-reports-v4-0.pdf", k:"ophthalmic report specification eye visual" },
+  { g:"docs", spec:"Visual", cls:P12, t:"Substandard vision flow chart v2.0", ext:"PDF", u:C+"/media/mrmcsx04/20240321-v2-0-substandard-vision-flowchart.pdf", k:"substandard vision flow chart visual" },
+  { g:"docs", spec:"Visual", cls:P12, t:"MED 162 extended guide for AMEs v1.2", ext:"PDF", u:C+"/media/d1bnrysf/20240430-v1-2-med-162-ame-guide.pdf", k:"med 162 comprehensive ophthalmology examination ame guide visual" },
+  { g:"docs", spec:"Visual", cls:P12, t:"Comprehensive Ophthalmology Examination Report Form (MED 162)", ext:"FORM", u:C+"/publication/pid/11919", k:"med 162 comprehensive ophthalmology examination report form visual" },
+  { g:"docs", spec:"Visual", cls:P12, t:"Spectacle and vision limitation calculator v2", ext:"XLSX", u:C+"/media/khyn2sfj/spectacle-and-vision-limitation-calculator-v2.xlsx", k:"spectacle vision limitation calculator visual" },
+  // Medical Flight Test
+  { g:"docs", spec:"Medical Flight Test", cls:P12, t:"MFT (A) General including musculoskeletal v4.0", ext:"PDF", u:C+"/media/kkbnkc03/20231204-v4-0-mft-a-general-inc-musculoskeletal.pdf", k:"mft medical flight test general musculoskeletal report" },
+  { g:"docs", spec:"Medical Flight Test", cls:P12, t:"MFT (B) Performance-affecting medication v2.0", ext:"PDF", u:C+"/media/a0ahgzvi/20231204-v2-0-mft-b-performance-affecting-medication.pdf", k:"mft medical flight test performance affecting medication report" },
+  { g:"docs", spec:"Medical Flight Test", cls:P12, t:"MFT (C) Substandard vision v4.0", ext:"PDF", u:C+"/media/wqcf4o4i/20231211-v4-0-mft-c-substandard-vision.pdf", k:"mft medical flight test substandard vision report" },
+  { g:"docs", spec:"Medical Flight Test", cls:P12, t:"MFT (D) Functional Hearing Assessment - FHA (SRG1205)", ext:"FORM", u:C+"/SRG1205", k:"mft medical flight test functional hearing assessment fha srg1205 srg 1205 audiogram" },
+  { g:"docs", spec:"Medical Flight Test", cls:P12, t:"MFT (E) Limb prosthesis assessment v3.0", ext:"PDF", u:C+"/media/gqjncmpr/20231204-v3-0-mft-e-limb-prosthesis-assessment.pdf", k:"mft medical flight test limb prosthesis assessment report" },
+  { g:"docs", spec:"Medical Flight Test", cls:P12, t:"MFT (F) Diabetes v6.0", ext:"PDF", u:C+"/media/v35izkrs/20231211-v6-0-mft-f-diabetes.pdf", k:"mft medical flight test diabetes report" },
+  // AME and certification
+  { g:"docs", spec:"AME and certification", cls:ALL, t:"Medical certification limitation codes table v1.20", ext:"PDF", u:C+"/media/3f5lcel1/20260408-v120-limitation-table.pdf", k:"limitation codes table oml osl vdl vml certification" },
+  { g:"docs", spec:"AME and certification", cls:ALL, t:"Secondary review procedure", ext:"PDF", u:C+"/media/terk0gi1/20240220-secondary-review-procedure.pdf", k:"secondary review procedure appeal certification" },
+  { g:"docs", spec:"AME and certification", cls:ALL, t:"Medical certificate validity table v1.11", ext:"PDF", u:C+"/media/jgbgqgsn/20250326-v111-medical-certificate-validity-table.pdf", k:"validity table certificate expiry revalidation certification" },
+  { g:"docs", spec:"AME and certification", cls:ALL, t:"Specification for general medical reports", ext:"PDF", u:C+"/media/4rwpi0d0/20230905-specification-for-general-medical-reports.pdf", k:"general medical report specification" },
+  // ATCO
+  { g:"docs", spec:"Air traffic controller (ATCO)", cls:C3, t:"ATCO Class 3 simulator report (A): Performance-affecting medication v3.0", ext:"PDF", u:C+"/media/1vrlcwnt/20240813-v3-0-atco-performance-affecting-medication-a.pdf", k:"atco class 3 simulator performance medication" },
+  { g:"docs", spec:"Air traffic controller (ATCO)", cls:C3, t:"ATCO Class 3 simulator report (B): Performance-affecting condition v1.0", ext:"PDF", u:C+"/media/lqkmyh00/20240813-v1-0-atco-performance-affecting-condition-b.pdf", k:"atco class 3 simulator performance condition" },
+  { g:"docs", spec:"Air traffic controller (ATCO)", cls:C3, t:"ATCO Class 3 functional test report v4.0", ext:"PDF", u:C+"/media/zeoprbyv/20240813-v4-0-atco-functional-test-report.pdf", k:"atco class 3 functional test report" },
+  { g:"docs", spec:"Air traffic controller (ATCO)", cls:C3, t:"ATCO Class 3 functional hearing assessment v4.0", ext:"PDF", u:C+"/media/fsfmuevr/20240813-v4-0-atco-functional-hearing-assessment.pdf", k:"atco class 3 functional hearing assessment audiogram" },
+  // Cabin crew
+  { g:"docs", spec:"Cabin crew", cls:CC, t:"Secondary and final medical review - cabin crew v1.1", ext:"PDF", u:C+"/media/nkun0iig/secondary-and-final-medical-review-cabin-crew-v1-1.pdf", k:"cabin crew secondary final medical review appeal" },
+  // General and miscellaneous
+  { g:"docs", spec:"General and miscellaneous", cls:ALL, t:"Health promotion in aviation", ext:"PDF", u:C+"/media/es5fo0jg/health-promotion-in-aviation.pdf", k:"health promotion aviation wellbeing" },
+  { g:"docs", spec:"General and miscellaneous", cls:ALL, t:"Guidance material for medication used by pilots v2.0", ext:"PDF", u:C+"/media/1j5d4i2i/20260126-v20-guidance-material-for-medication-used-by-pilots.pdf", k:"medication used pilots guidance drugs" },
+
+  // ============ MEDICAL CONDITIONS ============
+  { g:"cond", spec:"Cardiology", t:"Cardiology - all conditions", sub:"Specialty landing page", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/cardiology/", k:"cardiology heart ecg coronary arrhythmia valve" },
+  { g:"cond", spec:"Cardiology", t:"Cardiovascular system general", sub:"Extended cardiovascular assessments", u:C+"/aeromedical-examiners/medical-standards/pilots/conditions/cardiology/cardiovascular-system-general/", k:"cardiovascular system general extended assessment cardiology" },
+  { g:"cond", spec:"Dermatology", t:"Dermatology - all conditions", sub:"Specialty landing page", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/dermatology/", k:"dermatology skin" },
+  { g:"cond", spec:"Dermatology", t:"Guidance for ustekinumab", sub:"Ustekinumab in psoriasis", u:C+"/aeromedical-examiners/medical-standards/pilots/conditions/dermatology/guidance-for-ustekinumab/", k:"ustekinumab stelara psoriasis biologic dermatology" },
+  { g:"cond", spec:"Dermatology", t:"Isotretinoin policy", sub:"Acne treatment", u:C+"/aeromedical-examiners/medical-standards/pilots/conditions/dermatology/isotretinoin-policy/", k:"isotretinoin roaccutane acne dermatology" },
+  { g:"cond", spec:"Gastrointestinal", t:"Gastrointestinal - all conditions", sub:"Specialty landing page", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/gastrointestinal/", k:"gastrointestinal digestive bowel liver" },
+  { g:"cond", spec:"Gastrointestinal", t:"Digestive guidance material (GM)", sub:"Incl. Crohn's disease and hernia", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/gastrointestinal/digestive-guidance-material-gm/", k:"digestive guidance material crohns hernia colitis gastrointestinal" },
+  { g:"cond", spec:"Genitourinary", t:"Genitourinary - all conditions", sub:"Specialty landing page", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/genitourinary/", k:"genitourinary renal kidney urology stones" },
+  { g:"cond", spec:"Genitourinary", t:"Genitourinary guidance material (GM)", sub:"Incl. kidney donation, PDE5 inhibitors", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/genitourinary/genitourinary-guidance-material-gm/", k:"genitourinary guidance material kidney donation pde5 sildenafil" },
+  { g:"cond", spec:"Genitourinary", t:"Medication for the treatment of bladder instability", sub:"Overactive bladder", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/genitourinary/medication-for-the-treatment-of-bladder-instability/", k:"bladder instability overactive anticholinergic mirabegron genitourinary" },
+  { g:"cond", spec:"Haematology", t:"Haematology - all conditions", sub:"Specialty landing page", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/haematology/", k:"haematology blood anaemia" },
+  { g:"cond", spec:"Haematology", t:"Haematology guidance material (GM)", sub:"Incl. blood donation", u:C+"/aeromedical-examiners/medical-standards/pilots/conditions/haematology/haematology-guidance-material-gm/", k:"haematology guidance material blood donation" },
+  { g:"cond", spec:"Haematology", t:"Thromboembolic disorders and use of anticoagulation", sub:"DVT, PE, DOACs", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/haematology/thromboembolic-disorders-and-use-of-anticoagulation/", k:"thromboembolic dvt pe anticoagulation doac warfarin apixaban haematology" },
+  { g:"cond", spec:"Infectious disease", t:"Infectious disease - all conditions", sub:"Specialty landing page", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/infectious-disease/", k:"infectious disease tuberculosis" },
+  { g:"cond", spec:"Infectious disease", t:"Infectious diseases guidance material (GM)", sub:"Incl. HIV-positive applicants", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/infectious-disease/infectious-diseases-guidance-material-gm/", k:"infectious diseases guidance material hiv antiretroviral" },
+  { g:"cond", spec:"Infectious disease", t:"Infectious respiratory illness", sub:"Respiratory infections", u:C+"/aeromedical-examiners/medical-standards/pilots/conditions/infectious-disease/infectious-respiratory-illness/", k:"infectious respiratory illness covid influenza" },
+  { g:"cond", spec:"Mental health", t:"Mental health - all conditions", sub:"Specialty landing page", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/mental-health/", k:"mental health psychiatry anxiety alcohol drugs" },
+  { g:"cond", spec:"Mental health", t:"Mental health guidance material (GM)", sub:"Incl. fear of flying, CBD products, centrally acting medication", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/mental-health/mental-health-guidance-material-gm/", k:"mental health guidance material fear of flying cbd cannabidiol centrally acting medication antidepressant" },
+  { g:"cond", spec:"Mental health", t:"Neurodevelopmental conditions", sub:"ADHD, autism spectrum", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/mental-health/neurodevelopmental-conditions/", k:"neurodevelopmental adhd autism asd asc neurodivergent" },
+  { g:"cond", spec:"Metabolic and endocrinology", t:"Metabolic and endocrinology - all conditions", sub:"Specialty landing page", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/metabolic-and-endocrinology/", k:"metabolic endocrinology diabetes obesity" },
+  { g:"cond", spec:"Metabolic and endocrinology", t:"Metabolic and endocrinology guidance material (GM)", sub:"Incl. GLP-1 agonists, thyroid, testosterone", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/metabolic-and-endocrinology/metabolic-and-endocrinology-guidance-material-gm/", k:"metabolic endocrinology guidance material glp-1 semaglutide ozempic thyroid testosterone trt" },
+  { g:"cond", spec:"Musculoskeletal", t:"Musculoskeletal - all conditions", sub:"Specialty landing page", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/musculoskeletal/", k:"musculoskeletal orthopaedic prosthesis fracture arthritis spine" },
+  { g:"cond", spec:"Neurology", t:"Neurology - all conditions", sub:"Specialty landing page", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/neurology/", k:"neurology seizure stroke" },
+  { g:"cond", spec:"Neurology", t:"Neurology guidance material (GM)", sub:"Incl. epilepsy, Parkinson's, cerebral amyloid angiopathy", u:C+"/aeromedical-examiners/medical-standards/pilots/conditions/neurology/neurology-guidance-material-gm/", k:"neurology guidance material epilepsy parkinsons cerebral amyloid angiopathy transient focal neurological" },
+  { g:"cond", spec:"Obstetrics and gynaecology", t:"Obstetrics and gynaecology - all conditions", sub:"Specialty landing page", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/obs-and-gynae/", k:"obstetrics gynaecology pregnancy" },
+  { g:"cond", spec:"Obstetrics and gynaecology", t:"Obstetrics and gynaecology guidance material (GM)", sub:"Incl. IVF, HRT", u:C+"/aeromedical-examiners/medical-standards/pilots/conditions/obs-and-gynae/obstetrics-and-gynaecology-guidance-material-gm/", k:"obstetrics gynaecology guidance material ivf hrt hormone replacement" },
+  { g:"cond", spec:"Oncology", t:"Oncology - all conditions", sub:"Specialty landing page", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/oncology/", k:"oncology cancer tumour malignancy chemotherapy" },
+  { g:"cond", spec:"Otorhinolaryngology", t:"Otorhinolaryngology - all conditions", sub:"Specialty landing page", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/otorhinolaryngology/", k:"otorhinolaryngology ent ear nose throat hearing audiogram vertigo" },
+  { g:"cond", spec:"Respiratory", t:"Respiratory - all conditions", sub:"Specialty landing page", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/respiratory/", k:"respiratory asthma copd pneumothorax sleep apnoea spirometry" },
+  { g:"cond", spec:"Visual", t:"Visual - all conditions", sub:"Specialty landing page", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-conditions/visual/", k:"visual eye vision acuity colour glaucoma" },
+  { g:"cond", spec:"Visual", t:"Visual system guidance material (GM)", sub:"Core vision guidance", u:C+"/aeromedical-examiners/medical-standards/pilots/conditions/visual/visual-system-guidance-material-gm/", k:"visual system guidance material vision" },
+  { g:"cond", spec:"Visual", t:"Guidance following eye surgery", sub:"Incl. refractive and cataract surgery", u:C+"/aeromedical-examiners/medical-standards/pilots/conditions/visual/guidance-following-eye-surgery/", k:"eye surgery refractive lasik prk cataract visual" },
+  { g:"cond", spec:"Visual", t:"Retinal arterial disorders", sub:"Incl. arterial vascular disease", u:C+"/aeromedical-examiners/medical-standards/pilots/conditions/visual/retinal-arterial-disorders/", k:"retinal arterial disorders vascular visual" },
+  { g:"cond", spec:"Visual", t:"Retinal vein occlusion (RVO)", sub:"", u:C+"/aeromedical-examiners/medical-standards/pilots/conditions/visual/retinal-vein-occlusion-rvo/", k:"retinal vein occlusion rvo visual" },
+  { g:"cond", spec:"Visual", t:"Reading glasses for presbyopic correction", sub:"", u:C+"/aeromedical-examiners/medical-standards/pilots/conditions/visual/reading-glasses-for-presbyopic-correction/", k:"reading glasses presbyopia presbyopic visual" },
+  { g:"cond", spec:"Visual", t:"Spectacle frame and lens choice", sub:"", u:C+"/aeromedical-examiners/medical-standards/pilots/conditions/visual/spectacle-frame-and-lens-choice/", k:"spectacle frame lens choice visual" },
+  { g:"cond", spec:"Visual", t:"Use of sunglasses for pilots", sub:"", u:C+"/aeromedical-examiners/medical-standards/pilots/conditions/visual/use-of-sunglasses-for-pilots/", k:"sunglasses pilots polarised visual" },
+  { g:"cond", spec:"Visual", t:"Guidance on the use of contact lenses", sub:"", u:C+"/aeromedical-examiners/medical-standards/pilots/conditions/visual/guidance-on-the-use-of-contact-lenses/", k:"contact lenses visual" },
+
+  // ============ PART-MED (curated regulation index) ============
+  // Subpart A - General requirements
+  { g:"med", part:"Subpart A - General requirements", ref:"MED.A.001", t:"Competent authority", u:REG, k:"med.a.001 competent authority part-med" },
+  { g:"med", part:"Subpart A - General requirements", ref:"MED.A.005", t:"Scope", u:REG, k:"med.a.005 scope part-med" },
+  { g:"med", part:"Subpart A - General requirements", ref:"MED.A.010", t:"Definitions", u:REG, k:"med.a.010 definitions part-med" },
+  { g:"med", part:"Subpart A - General requirements", ref:"MED.A.015", t:"Medical confidentiality", u:REG, k:"med.a.015 medical confidentiality part-med" },
+  { g:"med", part:"Subpart A - General requirements", ref:"MED.A.020", t:"Decrease in medical fitness", sub:"Full implementing rules and GM on caa.co.uk", u:C+"/aeromedical-examiners/medical-standards/decrease-in-medical-fitness/", k:"med.a.020 decrease medical fitness reporting surgery medication pregnancy hospital part-med" },
+  { g:"med", part:"Subpart A - General requirements", ref:"MED.A.025", t:"Obligations of AeMC, AME, GMP and OHMP", u:REG, k:"med.a.025 obligations aemc ame gmp ohmp part-med" },
+  { g:"med", part:"Subpart A - General requirements", ref:"MED.A.030", t:"Medical certificates", u:REG, k:"med.a.030 medical certificates part-med" },
+  { g:"med", part:"Subpart A - General requirements", ref:"MED.A.035", t:"Application for a medical certificate", u:REG, k:"med.a.035 application medical certificate part-med" },
+  { g:"med", part:"Subpart A - General requirements", ref:"MED.A.040", t:"Issue, revalidation and renewal of medical certificates", u:REG, k:"med.a.040 issue revalidation renewal part-med" },
+  { g:"med", part:"Subpart A - General requirements", ref:"MED.A.045", t:"Validity, revalidation and renewal of medical certificates", u:REG, k:"med.a.045 validity revalidation renewal part-med" },
+  { g:"med", part:"Subpart A - General requirements", ref:"MED.A.050", t:"Referral", u:REG, k:"med.a.050 referral part-med" },
+  // Subpart B - Requirements for pilot medical certificates
+  { g:"med", part:"Subpart B - Pilot medical certificates", ref:"MED.B.001", t:"Limitations to medical certificates", u:REG, k:"med.b.001 limitations oml osl part-med" },
+  { g:"med", part:"Subpart B - Pilot medical certificates", ref:"MED.B.005", t:"General", u:REG, k:"med.b.005 general part-med" },
+  { g:"med", part:"Subpart B - Pilot medical certificates", ref:"MED.B.010", t:"Cardiovascular system", u:REG, k:"med.b.010 cardiovascular cardiology heart part-med" },
+  { g:"med", part:"Subpart B - Pilot medical certificates", ref:"MED.B.015", t:"Respiratory system", u:REG, k:"med.b.015 respiratory asthma part-med" },
+  { g:"med", part:"Subpart B - Pilot medical certificates", ref:"MED.B.020", t:"Digestive system", u:REG, k:"med.b.020 digestive gastrointestinal part-med" },
+  { g:"med", part:"Subpart B - Pilot medical certificates", ref:"MED.B.025", t:"Metabolic and endocrine systems", u:REG, k:"med.b.025 metabolic endocrine diabetes part-med" },
+  { g:"med", part:"Subpart B - Pilot medical certificates", ref:"MED.B.030", t:"Haematology", u:REG, k:"med.b.030 haematology blood part-med" },
+  { g:"med", part:"Subpart B - Pilot medical certificates", ref:"MED.B.035", t:"Genitourinary system", u:REG, k:"med.b.035 genitourinary renal part-med" },
+  { g:"med", part:"Subpart B - Pilot medical certificates", ref:"MED.B.040", t:"Infectious disease", u:REG, k:"med.b.040 infectious disease hiv part-med" },
+  { g:"med", part:"Subpart B - Pilot medical certificates", ref:"MED.B.045", t:"Obstetrics and gynaecology", u:REG, k:"med.b.045 obstetrics gynaecology pregnancy part-med" },
+  { g:"med", part:"Subpart B - Pilot medical certificates", ref:"MED.B.050", t:"Musculoskeletal system", u:REG, k:"med.b.050 musculoskeletal part-med" },
+  { g:"med", part:"Subpart B - Pilot medical certificates", ref:"MED.B.055", t:"Psychiatry", u:REG, k:"med.b.055 psychiatry mental health part-med" },
+  { g:"med", part:"Subpart B - Pilot medical certificates", ref:"MED.B.060", t:"Psychology", u:REG, k:"med.b.060 psychology part-med" },
+  { g:"med", part:"Subpart B - Pilot medical certificates", ref:"MED.B.065", t:"Neurology", u:REG, k:"med.b.065 neurology epilepsy part-med" },
+  { g:"med", part:"Subpart B - Pilot medical certificates", ref:"MED.B.070", t:"Visual system", u:REG, k:"med.b.070 visual vision part-med" },
+  { g:"med", part:"Subpart B - Pilot medical certificates", ref:"MED.B.075", t:"Colour vision", u:REG, k:"med.b.075 colour vision ishihara cad part-med" },
+  { g:"med", part:"Subpart B - Pilot medical certificates", ref:"MED.B.080", t:"Otorhinolaryngology", u:REG, k:"med.b.080 otorhinolaryngology ent hearing part-med" },
+  { g:"med", part:"Subpart B - Pilot medical certificates", ref:"MED.B.085", t:"Dermatology", u:REG, k:"med.b.085 dermatology skin part-med" },
+  { g:"med", part:"Subpart B - Pilot medical certificates", ref:"MED.B.090", t:"Oncology", u:REG, k:"med.b.090 oncology cancer part-med" },
+  { g:"med", part:"Subpart B - Pilot medical certificates", ref:"MED.B.095", t:"LAPL medical certificates", u:REG, k:"med.b.095 lapl medical certificates part-med" },
+  // Subparts C and D - subpart level (no verified paragraph-level deep links)
+  { g:"med", part:"Subpart C - Cabin crew", ref:"Subpart C", t:"Cabin crew medical fitness requirements", sub:"Open Annex IV and navigate to Subpart C", u:REG, k:"subpart c cabin crew medical fitness part-med" },
+  { g:"med", part:"Subpart D - AMEs, GMPs and OHMPs", ref:"Subpart D", t:"Aero-medical examiners, GMPs and OHMPs", sub:"Open Annex IV and navigate to Subpart D", u:REG, k:"subpart d ame gmp ohmp aero-medical examiners part-med" },
+  // Related framework pages
+  { g:"med", part:"Related framework pages", t:"UK Regulation (EU) No. 1178/2011 - Aircrew (full text)", sub:"CAA regulatory library, consolidated", u:"https://regulatorylibrary.caa.co.uk/1178-2011/Content/Aircrew_1.htm", k:"1178/2011 1178 aircrew regulation regulatory library part-med" },
+  { g:"med", part:"Related framework pages", t:"ATCO Licensing Regulation (EU) 2015/340", sub:"ATCO Class 3 medical requirements", u:"https://regulatorylibrary.caa.co.uk/2015-340/Content/ATCOLicensing_Title.htm", k:"2015/340 atco licensing regulation class 3 regulatory library" },
+  { g:"med", part:"Related framework pages", t:"Aeromedical certification overview", sub:"Guide to medical certificates: pilots, ATCOs, cabin crew", u:C+"/aeromedical-examiners/medical-standards/aeromedical-certification-overview/", k:"aeromedical certification overview guide class 1 2 3 lapl" },
+  { g:"med", part:"Related framework pages", t:"Medical standards for pilots (Class 1 and 2)", sub:"Core standards page", u:C+"/aeromedical-examiners/medical-standards/pilots/medical-standards-for-pilots/", k:"medical standards pilots class 1 2 requirements" },
+  { g:"med", part:"Related framework pages", t:"Air traffic controllers (Class 3)", sub:"ATCO medical standards", u:C+"/aeromedical-examiners/medical-standards/air-traffic-controllers/", k:"air traffic controllers atco class 3 standards" },
+  { g:"med", part:"Related framework pages", t:"Cabin crew medical standards", sub:"Cabin crew medical requirements", u:C+"/aeromedical-examiners/medical-standards/cabin-crew/", k:"cabin crew medical requirements attestation" },
+  { g:"med", part:"Related framework pages", t:"Guidance on performing medical examinations", sub:"Standards for AMEs examining on behalf of the UK CAA", u:C+"/aeromedical-examiners/medical-standards/guidelines-and-resources/guidance-on-performing-medical-examinations/", k:"performing medical examinations ame standards guidance" },
+  { g:"med", part:"Related framework pages", t:"Alignment of investigations and tests", sub:"Validity of investigations and tests for certification", u:C+"/aeromedical-examiners/medical-standards/guidelines-and-resources/alignment-of-investigations-and-tests/", k:"alignment investigations tests validity ecg audiogram" },
+  { g:"med", part:"Related framework pages", t:"Health promotion", sub:"For certificate holders and AMEs", u:C+"/aeromedical-examiners/medical-standards/guidelines-and-resources/health-promotion/", k:"health promotion wellbeing fatigue" },
+  { g:"med", part:"Related framework pages", t:"Find an AME - medical examiners database", sub:"Verification of AMEs and cabin crew medical reports", u:C+"/commercial-industry/pilot-licences/find-an-ame/", k:"find ame medical examiners database verification" },
+  { g:"med", part:"Related framework pages", t:"Fitness to fly following trauma - surgical conditions", sub:"Guidance for health professionals", u:C+"/passengers/before-you-fly/am-i-fit-to-fly/guidance-for-health-professionals/surgical-conditions/", k:"fitness to fly trauma surgical conditions passengers" }
+];
+
+const NEW_CUTOFF = "2026-01-01";
+const fmtDate = iso => { const [y,m,d] = iso.split("-"); return d + "/" + m + "/" + y; };
+
+function rowHtml(item, showTag) {
+  const grp = GROUPS[item.g];
+  const isNew = item.d && item.d >= NEW_CUTOFF;
+  const bits = [];
+  if (item.issue) bits.push(`<span class="mono">Issue ${item.issue}</span>`);
+  if (item.d) bits.push(`<span class="mono">${fmtDate(item.d)}</span>`);
+  if (item.g === "recent" && item.spec) bits.push(item.spec);
+  if (item.sub) bits.push(item.sub);
+  const subLine = bits.filter(Boolean).join(" &middot; ");
+  return `<a class="row" href="${item.u}" target="_blank" rel="noopener">
+    ${showTag ? `<span class="tag ${grp.cls}">${grp.label}</span>` : ""}
+    ${item.ref ? `<span class="ref">${item.ref}</span>` : ""}
+    <span class="row-body">
+      <span class="row-title">${item.t}${isNew ? '<span class="new-pill">NEW</span>' : ''}</span>
+      ${subLine ? `<span class="row-sub">${subLine}</span>` : ""}
+    </span>
+    ${item.ext ? `<span class="ext">${item.ext}</span>` : ""}
+  </a>`;
+}
+
+function groupDetails(label, items, open) {
+  return `<details class="grp"${open ? " open" : ""}>
+    <summary>${label}<span class="n">${items.length}</span></summary>
+    <div class="grp-body">${items.map(i => rowHtml(i, false)).join("")}</div>
+  </details>`;
+}
+
+// ---- render browse sections ----
+const recent = DATA.filter(d => d.g === "recent").sort((a,b) => (b.d||"").localeCompare(a.d||""));
+document.getElementById("secChanges").innerHTML = recent.map(i => rowHtml(i, false)).join("");
+document.getElementById("nChanges").textContent = recent.length + " entries";
+
+const conds = DATA.filter(d => d.g === "cond");
+document.getElementById("secConditions").innerHTML = SPEC_ORDER
+  .map(spec => { const items = conds.filter(d => d.spec === spec); return items.length ? groupDetails(spec, items, false) : ""; })
+  .join("");
+document.getElementById("nConditions").textContent = conds.length + " entries";
+
+const docs = DATA.filter(d => d.g === "docs");
+document.getElementById("nDocs").textContent = docs.length + " entries";
+function renderDocs(mode) {
+  const order = mode === "spec" ? SPEC_ORDER : CLASS_ORDER;
+  const keyOf = mode === "spec" ? (d => d.spec) : (d => d.cls);
+  document.getElementById("secDocs").innerHTML = order
+    .map(key => { const items = docs.filter(d => keyOf(d) === key); return items.length ? groupDetails(key, items, false) : ""; })
+    .join("");
+}
+renderDocs("spec");
+const bySpec = document.getElementById("bySpec"), byClass = document.getElementById("byClass");
+bySpec.addEventListener("click", () => { bySpec.classList.add("active"); byClass.classList.remove("active"); renderDocs("spec"); });
+byClass.addEventListener("click", () => { byClass.classList.add("active"); bySpec.classList.remove("active"); renderDocs("class"); });
+
+const med = DATA.filter(d => d.g === "med");
+const PART_ORDER = ["Subpart A - General requirements", "Subpart B - Pilot medical certificates", "Subpart C - Cabin crew", "Subpart D - AMEs, GMPs and OHMPs", "Related framework pages"];
+document.getElementById("secMed").innerHTML = PART_ORDER
+  .map(part => { const items = med.filter(d => d.part === part); return items.length ? groupDetails(part, items, part.startsWith("Subpart A")) : ""; })
+  .join("");
+document.getElementById("nMed").textContent = med.length + " entries";
+
+// ---- search ----
+const qEl = document.getElementById("q");
+const clearEl = document.getElementById("clear");
+const searchSection = document.getElementById("searchSection");
+const searchResults = document.getElementById("searchResults");
+const searchCount = document.getElementById("searchCount");
+
+function matches(item, terms) {
+  const hay = (item.t + " " + (item.sub||"") + " " + (item.spec||"") + " " + (item.cls||"") + " " + (item.part||"") + " " + (item.ref||"") + " " + (item.k||"") + " " + (item.issue||"")).toLowerCase();
+  return terms.every(t => hay.includes(t));
+}
+
+function doSearch() {
+  const terms = qEl.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  clearEl.classList.toggle("show", qEl.value.length > 0);
+  if (!terms.length) {
+    document.body.classList.remove("searching");
+    searchSection.classList.remove("show");
+    return;
+  }
+  document.body.classList.add("searching");
+  searchSection.classList.add("show");
+  const hits = DATA.filter(d => matches(d, terms));
+  searchCount.textContent = hits.length + " match" + (hits.length === 1 ? "" : "es");
+  searchResults.innerHTML = hits.length
+    ? hits.map(i => rowHtml(i, true)).join("")
+    : `<div class="empty"><strong>No matches.</strong><br>Try a broader term - e.g. "diabetes" instead of a document name.</div>`;
+}
+qEl.addEventListener("input", doSearch);
+qEl.addEventListener("keydown", e => { if (e.key === "Escape") { qEl.value = ""; doSearch(); } });
+clearEl.addEventListener("click", () => { qEl.value = ""; qEl.focus(); doSearch(); });
+</script>
+</body>
+</html>
